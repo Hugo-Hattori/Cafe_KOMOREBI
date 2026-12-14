@@ -1,0 +1,237 @@
+/* =========================================
+   新春フェア 2027 共通テーマ装飾（和モダン）
+   メインページ・新春特設ページ共通
+========================================= */
+:root {
+  --bg-page: #fcf9f2;
+  --bg-card: #ffffff;
+  --theme-main: #8c2323;
+  --theme-main-dark: #5e1414;
+  --theme-pine: #2d5a42;
+  --theme-gold: #c89d3c;
+  --theme-gold-light: #f7e4a8;
+  --text-main: #2b211a;
+  --text-muted: #5e5047;
+  --border-subtle: rgba(200, 157, 60, 0.45);
+}
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  /* D-3-10 控えめな和風市松模様（極薄の金茶色） */
+  background-image: conic-gradient(
+    rgba(200, 157, 60, 0.06) 25%,
+    transparent 0 50%,
+    rgba(200, 157, 60, 0.06) 0 75%,
+    transparent 0
+  );
+  background-size: 36px 36px;
+}
+
+/* ヘッダー（両ページ統一：漆器のような深紅×金箔ライン） */
+.header {
+  background-color: var(--theme-main-dark);
+  color: var(--theme-gold-light);
+  border-bottom: 3px solid var(--theme-gold);
+  box-shadow: 0 4px 14px rgba(94, 20, 20, 0.25);
+}
+
+.logo {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--theme-gold-light);
+  letter-spacing: 0.1em;
+}
+
+.nav-list a {
+  color: #fff6e8;
+  letter-spacing: 0.05em;
+}
+
+.nav-list a:hover {
+  color: var(--theme-gold-light);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* ヒーローセクション（紅白・金箔をイメージした新春バナー） */
+.hero {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.04) 0 14px,
+      transparent 14px 28px
+    ),
+    radial-gradient(circle at center, #a62c2b 0%, var(--theme-main) 65%, var(--theme-main-dark) 100%);
+  border-bottom: 6px double var(--theme-gold);
+  box-shadow: inset 0 0 32px rgba(45, 8, 8, 0.45);
+}
+
+.hero h1,
+.hero-catch {
+  font-family: "Shippori Mincho", "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  /* D-1-12 金箔調の文字 */
+  color: transparent;
+  background: linear-gradient(180deg, #fff8dc 0%, #f5d67b 40%, #c28e23 62%, #fce8a6 85%, #a17116 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(45, 8, 8, 0.7));
+}
+
+.hero p,
+.hero-sub {
+  display: inline-block;
+  padding: 8px 24px;
+  color: #fffaf2;
+  font-family: "Shippori Mincho", serif;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(247, 228, 168, 0.55);
+  border-radius: 999px;
+}
+
+.img-hero {
+  border-radius: 14px;
+  border: 3px solid var(--theme-gold);
+  box-shadow: 0 12px 28px rgba(45, 8, 8, 0.4);
+  filter: brightness(103%) saturate(108%);
+}
+
+/* セクション見出し（両ページ統一：和風の菱形飾り＋松葉グリーン＆金ライン） */
+.section {
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section-title {
+  font-family: "Shippori Mincho", serif;
+  color: var(--theme-main);
+  letter-spacing: 0.1em;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--theme-gold);
+}
+
+.section-title::before,
+.section-title::after {
+  content: "❖";
+  margin: 0 12px;
+  color: var(--theme-pine);
+  font-size: 0.85em;
+}
+
+.section-subtitle {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--theme-pine);
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+/* 店舗紹介 */
+.img-concept {
+  border-radius: 14px;
+  border: 2px solid var(--theme-gold);
+  box-shadow: 0 10px 24px rgba(94, 20, 20, 0.14);
+}
+
+/* 共通カード装飾（メインページの.feature-card ＆ 新春特設ページの.product-card） */
+.feature-card,
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--theme-pine);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(43, 33, 26, 0.08);
+}
+
+.img-card,
+.product-card img {
+  border-radius: 8px;
+  filter: brightness(102%) saturate(110%);
+}
+
+.feature-title,
+.product-card h3 {
+  font-family: "Shippori Mincho", serif;
+  color: var(--theme-main);
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.feature-text,
+.product-description {
+  color: var(--text-muted);
+}
+
+.product-price {
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 1.05rem;
+  color: var(--theme-main);
+  text-align: right;
+}
+
+/* 新春特別販売：福袋カード */
+.order-card {
+  position: relative;
+  background: linear-gradient(135deg, #ffffff 0%, #fdf5e6 100%);
+  border: 4px double var(--theme-gold);
+  border-top: 4px double var(--theme-gold);
+  box-shadow: 0 10px 26px rgba(140, 35, 35, 0.14);
+}
+
+.order-card::before {
+  content: "LIMITED LUCKY BAG";
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  padding: 2px 14px;
+  background-color: var(--theme-main);
+  color: var(--theme-gold-light);
+  border: 1px solid var(--theme-gold);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  border-radius: 999px;
+}
+
+.order-card img {
+  border-radius: 10px;
+  border: 2px solid rgba(200, 157, 60, 0.55);
+}
+
+/* 店舗概要テーブル */
+.info-table {
+  background-color: var(--bg-card);
+  border: 2px solid var(--theme-gold);
+  box-shadow: 0 8px 20px rgba(43, 33, 26, 0.08);
+}
+
+.info-table th,
+.info-table td {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.info-table th {
+  background-color: #f9eedc;
+  color: var(--theme-main);
+  font-family: "Shippori Mincho", serif;
+}
+
+.info-table tr:last-child th,
+.info-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* フッター（両ページ統一） */
+.footer {
+  background-color: var(--theme-main-dark);
+  color: var(--theme-gold-light);
+  border-top: 3px solid var(--theme-gold);
+  font-family: "Playfair Display", Georgia, serif;
+  letter-spacing: 0.08em;
+}
