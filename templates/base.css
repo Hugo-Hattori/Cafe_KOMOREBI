@@ -1,0 +1,266 @@
+/* =========================================
+   共通基本レイアウト（構造・余白・グリッド）
+   メインページ・特設ページ共通
+========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: min(1040px, 92%);
+  margin: 0 auto;
+}
+
+/* ヘッダー・ナビゲーション */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 0;
+}
+
+.nav-list {
+  display: flex;
+  gap: 24px;
+  font-size: 0.95rem;
+}
+
+/* ヒーローセクション */
+.hero {
+  padding: 64px 0 72px;
+  text-align: center;
+}
+
+.hero-catch {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  margin-bottom: 16px;
+}
+
+.hero-sub {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.img-hero {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  margin-top: 32px;
+}
+
+/* セクション共通 */
+.section {
+  padding: 76px 0;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-bottom: 44px;
+}
+
+/* 店舗紹介グリッド */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-text p {
+  margin-bottom: 20px;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.img-concept {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+/* 特徴カード（メインページ）・商品カード（特設ページ）共通グリッド */
+.features-grid,
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.feature-card,
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  min-width: 0;
+}
+
+.img-card {
+  width: 100%;
+  height: 180px;
+  margin-bottom: 16px;
+  object-fit: cover;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.feature-title,
+.product-card h3 {
+  font-size: 1.1rem;
+  margin: 14px 0 10px;
+  padding-bottom: 8px;
+}
+
+.feature-title {
+  margin-top: 0;
+}
+
+.feature-text,
+.product-description {
+  font-size: 0.95rem;
+  margin-bottom: 16px;
+}
+
+.product-price {
+  margin: auto 0 0;
+  padding-top: 10px;
+  font-weight: bold;
+}
+
+/* 予約販売カード（特設ページ） */
+.products {
+  padding: 48px 0 56px;
+}
+
+.order-section {
+  padding: 0 0 64px;
+}
+
+.order-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 28px;
+  align-items: center;
+  padding: 24px;
+}
+
+.order-card img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 70%;
+}
+
+.order-details {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: center;
+}
+
+.order-details .product-price {
+  margin: 0;
+}
+
+/* 店舗概要テーブル */
+.info-table {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+.info-table th,
+.info-table td {
+  padding: 16px 20px;
+  text-align: left;
+}
+
+.info-table th {
+  width: 30%;
+}
+
+/* フッター */
+.footer {
+  text-align: center;
+  padding: 32px 20px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+  .img-hero {
+    height: 240px;
+  }
+  .about-grid,
+  .features-grid,
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .info-table th,
+  .info-table td {
+    display: block;
+    width: 100%;
+  }
+  .info-table th {
+    padding-bottom: 6px;
+    border-bottom: none;
+  }
+  .info-table td {
+    padding-top: 6px;
+  }
+}
+
+@media (max-width: 600px) {
+  .order-card {
+    grid-template-columns: 1fr;
+  }
+}
