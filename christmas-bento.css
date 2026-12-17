@@ -1,0 +1,206 @@
+/* =========================================
+   演習04 Proposal A: Bento Grid Layout
+   christmas.html 専用レイアウトリデザイン
+   (base.css / christmas.css を活かして上書き)
+========================================= */
+
+/* セクション余白の最適化 */
+.products {
+  padding: 56px 0 40px;
+}
+
+.order-section {
+  padding: 0 0 72px;
+}
+
+/* Bento Grid 本体（4列ベースで大小のメリハリをつける） */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(260px, auto);
+  gap: 20px;
+}
+
+.product-card {
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(24, 60, 48, 0.16);
+}
+
+/* ① メインの主役カード（ブッシュ・ド・ノエル）：2列×2行で大きく強調 */
+.product-grid .product-card:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+  padding: 24px;
+  border: 2px solid var(--theme-gold);
+}
+
+.product-grid .product-card:nth-child(1) img {
+  aspect-ratio: auto;
+  flex: 1 1 280px;
+  min-height: 260px;
+  object-fit: cover;
+}
+
+.product-grid .product-card:nth-child(1) h3 {
+  font-size: 1.4rem;
+  margin-top: 18px;
+}
+
+.product-grid .product-card:nth-child(1) .product-description {
+  font-size: 1rem;
+}
+
+.product-grid .product-card:nth-child(1) .product-price {
+  font-size: 1.25rem;
+}
+
+/* ②・③：右上に2枚並べるカード */
+.product-grid .product-card:nth-child(2),
+.product-grid .product-card:nth-child(3) {
+  grid-column: span 1;
+}
+
+/* ④：横長のアクセントカード（2列占有・横並びレイアウト） */
+.product-grid .product-card:nth-child(4) {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.product-grid .product-card:nth-child(4) img {
+  height: 100%;
+  min-height: 190px;
+  aspect-ratio: auto;
+}
+
+.product-grid .product-card:nth-child(4) h3 {
+  margin-top: 0;
+}
+
+/* ⑤・⑥：下段を2列ずつでバランスよく配置 */
+.product-grid .product-card:nth-child(5),
+.product-grid .product-card:nth-child(6) {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.product-grid .product-card:nth-child(5) img,
+.product-grid .product-card:nth-child(6) img {
+  height: 100%;
+  min-height: 180px;
+  aspect-ratio: auto;
+}
+
+.product-grid .product-card:nth-child(5) h3,
+.product-grid .product-card:nth-child(6) h3 {
+  margin-top: 0;
+}
+
+/* 横並びカード内のテキスト・価格を右側にまとめるための微調整 */
+.product-grid .product-card:nth-child(4) > :not(img),
+.product-grid .product-card:nth-child(5) > :not(img),
+.product-grid .product-card:nth-child(6) > :not(img) {
+  grid-column: 2;
+}
+
+.product-grid .product-card:nth-child(4) > img,
+.product-grid .product-card:nth-child(5) > img,
+.product-grid .product-card:nth-child(6) > img {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+}
+
+/* 予約販売カード（Bentoのフル幅バナー） */
+.order-card {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.9fr);
+  gap: 32px;
+  padding: 28px;
+}
+
+.order-card img {
+  width: 100%;
+  max-height: 300px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.order-details h3 {
+  font-size: 1.45rem;
+}
+
+.order-details .product-price {
+  font-size: 1.3rem;
+  margin-top: 12px;
+  text-align: left;
+  border-top: none;
+}
+
+/* =========================================
+   タブレット対応 (900px以下)
+========================================= */
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .product-grid .product-card:nth-child(1) {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .product-grid .product-card:nth-child(4),
+  .product-grid .product-card:nth-child(5),
+  .product-grid .product-card:nth-child(6) {
+    grid-column: span 2;
+  }
+}
+
+/* =========================================
+   スマートフォン対応 (600px以下)
+========================================= */
+@media (max-width: 600px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* スマホではすべてのカードを縦1列に統一 */
+  .product-grid .product-card:nth-child(1),
+  .product-grid .product-card:nth-child(2),
+  .product-grid .product-card:nth-child(3),
+  .product-grid .product-card:nth-child(4),
+  .product-grid .product-card:nth-child(5),
+  .product-grid .product-card:nth-child(6) {
+    grid-column: auto;
+    grid-row: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .product-grid .product-card img {
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+    height: auto;
+  }
+
+  .product-grid .product-card h3 {
+    margin-top: 14px;
+  }
+
+  .order-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
