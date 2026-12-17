@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOOD MENU | Cafe KOMOREBI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Playfair+Display:wght@700&family=Shippori+Mincho:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="newyear.css">
+  <link rel="stylesheet" href="menu.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Cafe KOMOREBI</a>
+      <nav aria-label="メインナビゲーション">
+        <ul class="nav-list">
+          <li><a href="index.html#about">店舗紹介</a></li>
+          <li><a href="index.html#features">特徴・こだわり</a></li>
+          <li><a href="menu.html" aria-current="page">フードメニュー</a></li>
+          <li><a href="index.html#info">店舗概要</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Signboard -->
+    <section class="hero menu-hero">
+      <div class="container">
+        <picture class="menu-signboard">
+          <source media="print" srcset="images/signboard-oval.webp">
+          <img src="images/signboard.webp" alt="Cafe KOMOREBI 看板">
+        </picture>
+        <h1 class="hero-catch">FOOD MENU — お食事</h1>
+        <p class="hero-sub">表示価格はすべて税込です。</p>
+      </div>
+    </section>
+
+    <!-- 9 Food Items -->
+    <section class="section menu-section">
+      <div class="container">
+        <h2 class="section-title">お食事メニュー</h2>
+        <p class="section-subtitle">ALL DAY FOOD</p>
+
+        <div class="product-grid menu-grid">
+          <article class="product-card menu-item">
+            <img src="images/butter-toast.webp" alt="バタートースト">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">バタートースト</h3>
+              <p class="product-description">厚切りトーストと香り豊かなバター</p>
+              <p class="product-price">450円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/honey-toast.webp" alt="ハニートースト">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">ハニートースト</h3>
+              <p class="product-description">はちみつをたっぷり使ったトースト</p>
+              <p class="product-price">580円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/croissant-sandwich.webp" alt="クロワッサンサンド">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">クロワッサンサンド</h3>
+              <p class="product-description">ハムと野菜をサンド</p>
+              <p class="product-price">780円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/blt-sandwich.webp" alt="BLTサンドイッチ">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">BLTサンドイッチ</h3>
+              <p class="product-description">ベーコン・レタス・トマトの定番</p>
+              <p class="product-price">850円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/chicken-avocado-sandwich.webp" alt="チキンとアボカドのサンド">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">チキンとアボカドのサンド</h3>
+              <p class="product-description">チキンとアボカドの相性抜群の一品</p>
+              <p class="product-price">900円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/napolitan.webp" alt="こもれび特製ナポリタン">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">こもれび特製ナポリタン</h3>
+              <p class="product-description">昔ながらの喫茶店風ナポリタン</p>
+              <p class="product-price">980円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/mushroom-cream-pasta.webp" alt="きのこのクリームパスタ">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">きのこのクリームパスタ</h3>
+              <p class="product-description">きのこの旨みを生かしたクリームソース</p>
+              <p class="product-price">1,100円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/vegetable-curry.webp" alt="季節の野菜カレー">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">季節の野菜カレー</h3>
+              <p class="product-description">季節の野菜を使ったオリジナルカレー</p>
+              <p class="product-price">1,150円</p>
+            </div>
+          </article>
+
+          <article class="product-card menu-item">
+            <img src="images/soup-plate.webp" alt="本日のスーププレート">
+            <div class="menu-item-body">
+              <h3 class="menu-item-name">本日のスーププレート</h3>
+              <p class="product-description">日替わりスープ・パン・サラダ</p>
+              <p class="product-price">950円</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Drink Set Banner -->
+        <aside class="drink-set-box" aria-label="追加ドリンクのご案内">
+          <img src="images/drink-set.webp" alt="オレンジジュース・コーヒー・紅茶のセットイメージ">
+          <div class="drink-set-text">
+            <h3>DRINK SET</h3>
+            <p class="drink-set-main">＋300円でお好きなお飲み物を1品追加できます。（例外の商品あり）</p>
+            <p class="drink-set-note">表示価格はすべて税込です。</p>
+          </div>
+        </aside>
+
+        <div class="back-home">
+          <a href="index.html" class="back-link">← トップページへ戻る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2018 Cafe KOMOREBI. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

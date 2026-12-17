@@ -1,0 +1,263 @@
+/* =========================================
+   FOODメニューページ専用CSS (menu.css)
+   PC / スマートフォン / 印刷(A4縦) 対応
+========================================= */
+
+.menu-hero {
+  padding: 40px 0 48px;
+}
+
+.menu-signboard {
+  display: block;
+  max-width: 520px;
+  margin: 0 auto 24px;
+}
+
+.menu-signboard img {
+  width: 100%;
+  border-radius: 12px;
+  border: 3px solid var(--theme-gold);
+  box-shadow: 0 10px 24px rgba(45, 8, 8, 0.35);
+}
+
+.menu-item-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-grid {
+  margin-bottom: 48px;
+}
+
+/* ＋300円 ドリンクセット案内 */
+.drink-set-box {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #ffffff 0%, #fdf5e6 100%);
+  border: 3px double var(--theme-gold);
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(43, 33, 26, 0.08);
+}
+
+.drink-set-box img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(200, 157, 60, 0.5);
+}
+
+.drink-set-text h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--theme-pine);
+  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.drink-set-main {
+  font-family: "Shippori Mincho", serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--theme-main);
+  margin-bottom: 6px;
+}
+
+.drink-set-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* トップへ戻るリンク */
+.back-home {
+  text-align: center;
+  margin-top: 36px;
+}
+
+.back-link {
+  display: inline-block;
+  padding: 10px 28px;
+  border: 1.5px solid var(--theme-main);
+  border-radius: 999px;
+  color: var(--theme-main);
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.back-link:hover {
+  background-color: var(--theme-main);
+  color: #fff;
+}
+
+/* =========================================
+   スマートフォン対応 (768px以下)
+========================================= */
+@media (max-width: 768px) {
+  .menu-hero {
+    padding: 32px 0 36px;
+  }
+
+  .drink-set-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .drink-set-box img {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+/* =========================================
+   印刷用レイアウト (A4縦 店内メニュー表)
+========================================= */
+@page {
+  size: A4 portrait;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  body {
+    background: #fff !important;
+    color: #1a1a1a !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* 印刷に不要な要素を非表示 */
+  .header,
+  .nav-list,
+  .back-home,
+  .footer,
+  .section-subtitle,
+  .menu-item img,
+  .drink-set-box img {
+    display: none !important;
+  }
+
+  .container {
+    width: 100%;
+    margin: 0;
+  }
+
+  /* 楕円看板とタイトル */
+  .menu-hero {
+    background: none !important;
+    border-bottom: 2px solid #8c2323 !important;
+    box-shadow: none !important;
+    padding: 0 0 8mm !important;
+    margin-bottom: 6mm;
+  }
+
+  .menu-signboard {
+    max-width: 160px;
+    margin: 0 auto 4mm;
+  }
+
+  .menu-signboard img {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0;
+  }
+
+  .hero h1,
+  .hero-catch {
+    color: #5e1414 !important;
+    background: none !important;
+    -webkit-text-fill-color: #5e1414 !important;
+    filter: none !important;
+    font-size: 18pt;
+    margin-bottom: 2mm;
+  }
+
+  .hero-sub {
+    color: #333 !important;
+    background: none !important;
+    border: none !important;
+    padding: 0;
+    font-size: 9.5pt;
+  }
+
+  /* セクション見出し */
+  .section {
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .section-title {
+    font-size: 13pt;
+    margin-bottom: 5mm;
+    padding-bottom: 2mm;
+    border-bottom: 1.5px solid #c89d3c;
+  }
+
+  /* 店内メニュー表：すっきり見やすい2列リスト */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm 10mm;
+    margin-bottom: 8mm;
+  }
+
+  .product-card.menu-item {
+    display: block;
+    border: none !important;
+    border-bottom: 1px dotted #999 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 2mm 0 3mm !important;
+    background: none !important;
+    break-inside: avoid;
+  }
+
+  .product-card h3.menu-item-name {
+    font-size: 11.5pt;
+    color: #5e1414;
+    border-bottom: none;
+    margin: 0 0 1mm;
+    padding: 0;
+  }
+
+  .product-description {
+    font-size: 9pt;
+    color: #444;
+    margin: 0 0 1.5mm;
+  }
+
+  .product-price {
+    border-top: none;
+    padding: 0;
+    margin: 0;
+    font-size: 11pt;
+    color: #1a1a1a;
+    text-align: right;
+  }
+
+  /* 追加ドリンクの案内 */
+  .drink-set-box {
+    display: block;
+    text-align: center;
+    border: 2px double #8c2323 !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 4mm 6mm;
+    border-radius: 4px;
+    break-inside: avoid;
+  }
+
+  .drink-set-main {
+    font-size: 11pt;
+    color: #5e1414;
+  }
+
+  .drink-set-note {
+    font-size: 8.5pt;
+    color: #555;
+  }
+}
